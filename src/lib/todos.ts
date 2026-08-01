@@ -62,3 +62,23 @@ export function getTodoStats(todos: Todo[]) {
   return { total, active, completed };
 }
 
+function csvCell(value: string): string {
+  return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+}
+
+export function exportTodosToCsv(todos: Todo[]): string {
+  const rows = todos.map((todo) => [
+    todo.title,
+    todo.priority,
+    todo.dueDate,
+    todo.completed ? "Completed" : "Active"
+  ]);
+
+  return [
+    ["Title", "Priority", "Due Date", "Status"],
+    ...rows
+  ]
+    .map((row) => row.map(csvCell).join(","))
+    .join("\n");
+}
+

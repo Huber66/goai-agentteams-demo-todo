@@ -87,7 +87,7 @@ h1 {
 }
 
 .toolbar {
-  grid-template-columns: minmax(220px, 1fr) auto;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
   align-items: center;
 }
 
@@ -153,6 +153,21 @@ h1 {
 .filter-tabs button.active {
   background: #172033;
   color: #ffffff;
+}
+
+.export-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #246b5f;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #246b5f;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .todo-list {
@@ -236,6 +251,10 @@ h1 {
   .filter-tabs button {
     flex: 1;
     min-width: 0;
+  }
+
+  .export-button {
+    width: 100%;
   }
 }
 

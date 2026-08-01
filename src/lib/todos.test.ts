@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterTodos, getTodoStats, toggleTodo } from "./todos";
+import { exportTodosToCsv, filterTodos, getTodoStats, toggleTodo } from "./todos";
 import type { Todo } from "../types";
 
 const todos: Todo[] = [
@@ -44,6 +44,28 @@ describe("todo utilities", () => {
       active: 1,
       completed: 1
     });
+  });
+
+  it("exports todos to csv", () => {
+    expect(
+      exportTodosToCsv([
+        ...todos,
+        {
+          id: "3",
+          title: 'Review "launch", notes',
+          priority: "Low",
+          dueDate: "2026-08-08",
+          completed: false
+        }
+      ])
+    ).toBe(
+      [
+        "Title,Priority,Due Date,Status",
+        "Design review,High,2026-08-03,Active",
+        "Write release notes,Medium,2026-08-05,Completed",
+        '"Review ""launch"", notes",Low,2026-08-08,Active'
+      ].join("\n")
+    );
   });
 });
 
