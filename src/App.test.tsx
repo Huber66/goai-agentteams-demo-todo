@@ -30,5 +30,11 @@ describe("App", () => {
     expect(screen.getByText("Archive old QA report")).toBeInTheDocument();
     expect(screen.queryByText("Design review")).not.toBeInTheDocument();
   });
+
+  it("shows a csv export button", () => {
+    render(<App />);
+
+    expect(screen.getByRole("button", { name: /export csv/i })).toBeInTheDocument();
+  });
 });
 

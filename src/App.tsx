@@ -1,8 +1,14 @@
-import { Search } from "lucide-react";
+import { Download, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { TodoForm } from "./components/TodoForm";
 import { TodoList } from "./components/TodoList";
-import { filterTodos, getTodoStats, initialTodos, toggleTodo } from "./lib/todos";
+import {
+  exportTodosToCsv,
+  filterTodos,
+  getTodoStats,
+  initialTodos,
+  toggleTodo
+} from "./lib/todos";
 import type { Todo, TodoFilter } from "./types";
 
 const filters: TodoFilter[] = ["all", "active", "completed"];
@@ -14,6 +20,19 @@ export function App() {
 
   const visibleTodos = useMemo(() => filterTodos(todos, filter, query), [todos, filter, query]);
   const stats = getTodoStats(todos);
+
+  function handleExportCsv() {
+    const blob = new Blob([exportTodosToCsv(todos)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "todos.csv";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
 
   return (
     <main className="app-shell">
@@ -54,6 +73,10 @@ export function App() {
               </button>
             ))}
           </div>
+          <button className="export-button" type="button" onClick={handleExportCsv}>
+            <Download size={16} aria-hidden="true" />
+            Export CSV
+          </button>
         </div>
 
         <TodoList
