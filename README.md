@@ -4,6 +4,10 @@ A small React/Vite Todo app designed as a safe target repository for AgentTeams 
 
 The app is intentionally compact so an agent can understand, modify, test, and package changes quickly.
 
+## DevFlow Validation
+
+This repo was updated by DevFlow real Codex validation.
+
 ## Demo Goals
 
 - Accept a short product request.
