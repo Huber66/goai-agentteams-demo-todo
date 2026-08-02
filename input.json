@@ -1,0 +1,31 @@
+{
+  "previousArtifacts": [
+    {
+      "createdAt": "2026-08-02T02:46:13Z",
+      "createdBy": "worker-plan",
+      "name": "plan.md",
+      "sha256": "80dccc084cf86b5118386d887de08b0219c5b42455b950ad14ddb5f987f64d34",
+      "type": "plan",
+      "uri": "shared/devflow/runs/codex-pr-20260802104559-run-001/nodes/plan/artifacts/plan.md"
+    },
+    {
+      "createdAt": "2026-08-02T02:46:13Z",
+      "createdBy": "worker-plan",
+      "name": "acceptance.md",
+      "sha256": "764cd5c719a56c9a5330009057f6b7bbd43d7bb4d4b35c7ab502b741d5f5ace2",
+      "type": "acceptance",
+      "uri": "shared/devflow/runs/codex-pr-20260802104559-run-001/nodes/plan/artifacts/acceptance.md"
+    }
+  ],
+  "previousNodeId": "plan",
+  "previousNodeRun": "codex-pr-20260802104559-run-001-plan",
+  "previousOutputs": {
+    "acceptanceArtifact": "shared/devflow/runs/codex-pr-20260802104559-run-001/nodes/plan/artifacts/acceptance.md",
+    "planArtifact": "shared/devflow/runs/codex-pr-20260802104559-run-001/nodes/plan/artifacts/plan.md",
+    "summary": "Generated the initial implementation plan and acceptance criteria."
+  },
+  "repository": {
+    "baseBranch": "main",
+    "url": "https://github.com/Huber66/goai-agentteams-demo-todo.git"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "baseBranch": "main",
+  "baseCommit": "c99fb24880d65c6d23697adcb6af9e6be5005178",
+  "branch": "devflow/codex-pr-20260802104559-run-001-code",
+  "changedFiles": [],
+  "createdAt": "2026-08-02T02:46:29Z",
+  "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gitStatus": "",
+  "head": "c99fb24880d65c6d23697adcb6af9e6be5005178",
+  "phase": "pre",
+  "repoUrl": "https://github.com/Huber66/goai-agentteams-demo-todo.git",
+  "workspacePath": "E:\\multics\\AgentTeams\\.agentteams\\workspaces\\codex-pr-20260802104559-run-001-code-workspace",
+  "workspaceRun": "codex-pr-20260802104559-run-001-code-workspace"
+}
